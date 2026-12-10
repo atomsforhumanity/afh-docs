@@ -22,10 +22,21 @@ theme:
       toggle:
         icon: material/lightbulb-outline
         name: Switch to light mode
+  # The primary color above is each site's own: `extra: afh: color:` replaces it.
   features:
+    - content.tabs.link
+    - content.code.annotate
     - content.code.copy
+    - announce.dismiss
+    - navigation.tabs
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.preview
+    - navigation.instant.progress
+    - navigation.path
     - navigation.sections
     - navigation.top
+    - navigation.tracking
     - search.suggest
     - toc.follow
   icon:

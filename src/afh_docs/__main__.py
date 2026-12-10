@@ -36,7 +36,10 @@ def prepare(site: Site) -> None:
     package = resources.files("afh_docs")
     (shared / "overrides").mkdir(parents=True)
     (shared / ".gitignore").write_text("*\n")
-    (shared / "base.yml").write_text(package.joinpath("base.yml").read_text())
+    base = package.joinpath("base.yml").read_text()
+    (shared / "base.yml").write_text(
+        base.replace("primary: blue", f"primary: {site.color()}")
+    )
     for item in package.joinpath("overrides").iterdir():
         if item.is_file():
             (shared / "overrides" / item.name).write_text(item.read_text())

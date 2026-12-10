@@ -75,7 +75,9 @@ looks and behaves the same:
     ```
 
     `afh-docs check` lists what's missing. Don't set the theme's name, variant or
-    palette; other theme keys (features, icons) merge with the base's.
+    palette; pick the site's color with `extra: afh: color: green` (default blue).
+    Other theme keys merge with the base's, but a list (such as `features`) replaces
+    the base's: leave it out to look like the other sites.
 
 3. Add the generated paths to `.gitignore`: `/site` and, if you use them, the schemas
    (`docs/schemas/`) and the pages written from notebooks (see below). `.afh-docs/`

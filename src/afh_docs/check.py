@@ -24,6 +24,14 @@ REQUIRED_EXTENSIONS = (
 #: Plugins every site lists.
 REQUIRED_PLUGINS = ("search", "llmstxt")
 LLMS = ("llms.txt", "llms-full.txt")
+#: The theme's primary colors.
+COLORS = frozenset(
+    (
+        "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan",
+        "teal", "green", "light-green", "lime", "yellow", "amber", "orange",
+        "deep-orange", "brown", "grey", "blue-grey", "black", "white",
+    )
+)  # fmt: skip
 
 
 def config_problems(site: Site) -> list[str]:
@@ -73,9 +81,14 @@ def config_problems(site: Site) -> list[str]:
                 f"nav names {page}: name the page afh-docs writes, "
                 f"{page[: -len('.ipynb')]}.md."
             )
+    if site.color().replace(" ", "-") not in COLORS:
+        problems.append(
+            f"extra.afh.color {site.color()!r} is not one of {sorted(COLORS)}."
+        )
     if "theme" in raw and {"name", "variant", "palette"} & set(raw["theme"] or {}):
         problems.append(
-            "theme name, variant and palette come from afh-docs; drop them."
+            "theme name, variant and palette come from afh-docs; drop them "
+            "(set the color with `extra: afh: color:`)."
         )
     return problems
 

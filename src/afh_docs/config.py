@@ -103,6 +103,11 @@ class Site:
             out.update([entry] if isinstance(entry, str) else entry)
         return out
 
+    def color(self) -> str:
+        """``extra.afh.color``: the site's primary color (default blue)."""
+        extra = self.raw.get("extra") or {}
+        return str((extra.get("afh") or {}).get("color") or "blue")
+
     def schemas(self) -> dict[str, str]:
         """``extra.afh.schemas``: JSON Schema file name to ``module:attr``."""
         extra = self.raw.get("extra") or {}

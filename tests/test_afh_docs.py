@@ -66,6 +66,7 @@ def test_a_build_has_the_shared_look_the_llms_files_schemas_and_notebooks(site):
     assert (site / ".afh-docs" / ".gitignore").read_text() == "*\n"
     index = (out / "index.html").read_text()
     assert 'data-md-color-primary="blue"' in index
+    assert "navigation.tabs" in index
     assert '"provider":"mike"' in index
     assert "These docs are for a version other than the latest release" in index
     assert 'class="admonition note"' in index
@@ -78,6 +79,16 @@ def test_a_build_has_the_shared_look_the_llms_files_schemas_and_notebooks(site):
     notebook = (out / "notebook" / "index.html").read_text()
     assert '<div id="viewer">' in notebook and "var x = 1 < 2;" in notebook
     assert "hi" in notebook
+
+
+def test_a_site_picks_its_color(site):
+    config = site / "mkdocs.yml"
+    text = config.read_text().replace("  afh:\n", "  afh:\n    color: deep purple\n")
+    config.write_text(text)
+    index = (build(site) / "index.html").read_text()
+    assert 'data-md-color-primary="deep-purple"' in index
+    config.write_text(text.replace("deep purple", "mauve"))
+    assert any("mauve" in p for p in config_problems(Site.load(config)))
 
 
 def test_a_version_builds_at_its_own_url(site):
