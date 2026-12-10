@@ -32,6 +32,11 @@ looks and behaves the same:
     It brings Zensical and mkdocstrings-python. Add what only your site uses (for
     example `markdown-include`, `markdown-exec`) beside it.
 
+    A compiled package (Rust through pyo3, say) needn't build in the docs job: make the
+    docs project a non-package (`[tool.uv] package = false`) whose `docs` group installs
+    the released wheel from PyPI, and let mkdocstrings inspect it (no `paths`), or ship
+    `.pyi` stubs, which it reads without importing. linus works this way.
+
 2. Write `mkdocs.yml` at the project root. A minimal one:
 
     ```yaml
