@@ -125,6 +125,12 @@ def main(argv: list[str] | None = None) -> int:
 
     b = commands.add_parser("build", help="build the site into site/, then check it")
     b.add_argument("--version", default="", help="build at <site_url><version>/")
+    b.add_argument(
+        "--strict",
+        action="store_true",
+        default=True,
+        help="the default: fail on warnings",
+    )
     b.add_argument("--no-strict", dest="strict", action="store_false")
 
     s = commands.add_parser("serve", help="preview the site (zensical serve)")
