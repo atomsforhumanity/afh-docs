@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{#- The version selector's script shows this on every version but the default (latest):
+    the next branch's docs and older releases. -#}
+{% block outdated %}
+  These docs are for a version other than the latest release.
+  <a href="{{ '../' ~ base_url }}"><strong>Go to the latest release's docs.</strong></a>
+{% endblock %}

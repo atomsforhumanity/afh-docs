@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+tests/example/.afh-docs/
+tests/example/site/
+tests/example/docs/notebook.md
+tests/example/docs/schemas/

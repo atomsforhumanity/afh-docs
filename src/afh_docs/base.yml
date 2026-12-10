@@ -1,0 +1,38 @@
+# The shared part of every AFH docs site. `afh-docs` writes this file to
+# .afh-docs/base.yml before each build, and each site's mkdocs.yml includes it with
+# `INHERIT: .afh-docs/base.yml`. Dicts merge with the site's settings; lists do not
+# (a site's list replaces this one), so a site lists its own markdown_extensions and
+# plugins, and `afh-docs check` enforces the required ones.
+theme:
+  name: material
+  variant: classic
+  custom_dir: .afh-docs/overrides
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: amber
+      toggle:
+        icon: material/lightbulb
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: amber
+      toggle:
+        icon: material/lightbulb-outline
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github-alt
+extra:
+  # The version selector reads ../versions.json, which `afh-docs deploy` writes in
+  # mike's format; every version but `latest` shows the banner in overrides/main.html.
+  version:
+    provider: mike
+    default: latest

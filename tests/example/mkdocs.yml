@@ -1,0 +1,29 @@
+INHERIT: .afh-docs/base.yml
+site_name: example
+site_url: !ENV [DOCS_SITE_URL, "https://example.docs.afh.org/"]
+repo_url: https://github.com/atomsforhumanity/example
+markdown_extensions:
+  - toc:
+      permalink: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.extra
+plugins:
+  - search
+  - llmstxt:
+      full_output: llms-full.txt
+      sections:
+        Guide:
+          - index.md
+          - guide.md
+          - notebook.md
+extra:
+  afh:
+    schemas:
+      Thing: example_schemas:thing_schema
+nav:
+  - Home: index.md
+  - Guide: guide.md
+  - Notebook: notebook.md

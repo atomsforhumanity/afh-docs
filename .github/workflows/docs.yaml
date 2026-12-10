@@ -1,0 +1,54 @@
+name: Docs
+
+# The shared docs workflow of AFH's packages. A project calls it from its own
+# .github/workflows/docs.yaml (see the README) on pushes to its development branch,
+# final release tags, pull requests and manual runs; `afh-docs ci` builds the site and
+# deploys what the event calls for:
+# - a final release tag X.Y.Z: X.Y/, and latest/ if it is the newest release;
+# - a push to (or a manual run on) the development branch: next/;
+# - a manual run with a version: that version, from the branch it runs on;
+# - anything else (pull requests, pre-release tags): a strict build and the checks.
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Deploy as this version (a manual run); empty to decide by the event
+        type: string
+        default: ""
+      group:
+        description: The dependency group with afh-docs and the site's extras
+        type: string
+        default: docs
+      python:
+        description: The Python version to build with
+        type: string
+        default: "3.12"
+      dev-branch:
+        description: The branch deployed as next
+        type: string
+        default: next
+
+jobs:
+  docs:
+    name: Build and publish docs
+    runs-on: ubuntu-latest
+    # Deploys queue (each is one commit on gh-pages, retried if another pushed first);
+    # a pull request's newer build replaces its older one.
+    concurrency:
+      group: afh-docs-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          python-version: ${{ inputs.python }}
+      - name: Install
+        run: uv sync --locked --no-default-groups --group "$GROUP"
+        env:
+          GROUP: ${{ inputs.group }}
+      - name: Build, check and deploy
+        run: uv run --no-sync afh-docs ci --version "$VERSION" --dev-branch "$DEV_BRANCH"
+        env:
+          VERSION: ${{ inputs.version }}
+          DEV_BRANCH: ${{ inputs.dev-branch }}
